@@ -4,16 +4,19 @@
 @media(max-width:950px){.row{flex-wrap:wrap;padding:15px 0;gap:10px}nav{width:100%;justify-content:center}.grid{grid-template-columns:1fr}.cards button{padding:12px}.parts{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.brand{font-size:16px}.brand small{font-size:11px}nav{gap:2px;justify-content:space-between}nav button{padding:9px 6px;font-size:12px;gap:3px}nav svg{display:none}main{padding:19px 0}h1{font-size:27px}.tabs{width:100%}.tabs button{flex:1;padding:11px 2px;font-size:13px}.stage{min-height:345px}.top{left:9px;top:10px}.top button,.bar button,select{padding:9px;font-size:12px}.zoom{flex-direction:row;bottom:10px;right:9px}.bottom{left:9px;font-size:11px}.bar{padding:12px}.bar button{min-width:108px}.bar label{font-size:12px}.cards{grid-template-columns:1fr}aside{padding:15px}.parts button{font-size:12px;gap:5px;padding:6px}.parts button:after{display:none}.grid{margin-top:12px}}
 @media print{body:has(dialog[open])>*:not(dialog){display:none}dialog[open]{position:static;max-height:none;width:100%;border:none}dialog button,dialog a{display:none}}
+
+[hidden]{display:none!important}nav{flex-wrap:wrap;gap:4px}nav button{padding:11px 10px}#yearly{width:min(1080px,93%);margin:32px auto 65px}#yearly a{text-decoration:none;display:inline-block}#yearly .panel{background:white;border:1px solid #dae2eb;border-radius:15px;margin-top:18px;padding:21px}#yearly .meter{background:#172d47;color:white;padding:22px;border-radius:14px;margin:18px 0}progress{width:100%;height:14px;accent-color:#ffbe37;margin-top:12px}.task{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:17px 0;border-top:1px solid #e2e8ef}.task>div{flex:1;min-width:175px;overflow-wrap:anywhere}.task:last-child{padding-bottom:0}.task small{display:block;margin-top:6px;color:#586b81}.task label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}.task input{width:18px;height:18px;accent-color:#13725a}.task .done{color:#147155;font-weight:bold}#yearly h2{margin-bottom:14px}#yearly select{max-width:100%;padding:10px}#yearly summary{cursor:pointer;font-weight:bold}#yearly code{overflow-wrap:anywhere;background:#edf2f7;padding:3px}#yearly .flex{justify-content:flex-start}#yearly .flex h1{margin-right:auto}#yearly .notice{color:#904700}#yearly .tag{margin-bottom:6px}#yearly .panel:has(summary){background:#eaf0f6}#yearly .task a.dark{color:white}#yearly .meter small{color:#cddcea}#yearly .meter b{font-size:19px}#yearly .meter .flex{justify-content:space-between}
+@media(max-width:1100px){.row{flex-wrap:wrap;padding:14px 0}nav{width:100%;justify-content:center}}@media(max-width:640px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:10px 3px}#yearly .panel{padding:15px}.task>div{min-width:100%}.task{gap:9px;justify-content:space-between}#yearly{margin-top:22px}#yearly .flex h1{width:100%}#yearly select{font-size:13px}}@media print{#yearly details,#yearly button,#yearly a,header,#yearly select{display:none}#yearly .meter,#yearly .meter small{color:black}.task{break-inside:avoid}}
 </style>
 <header><div class=row><svg style="width:45px;height:48px" viewBox="0 0 48 52"><path fill="#ffbe37" d="M24 1L46 14V38L24 51L2 38V14Z"/><path fill="#102238" d="M24 10L38 18V34L24 42L10 34V18Z"/><circle cx="24" cy="26" r="8" fill="#ffbe37"/></svg><div class=brand>Laboratorio Virtual de Mecánica Industrial<small>Educación Técnico-Profesional · Mención Máquinas y Herramientas</small></div>
-<nav><button class=on onclick="choose(m)" data-i="cube">Simuladores</button><button onclick="openTab(0)" data-i="book">Guías</button><button onclick="openTab(2)" data-i="test">Evaluación</button><button class=yellow onclick="openTab(3)" data-i="qr">Código QR</button></nav></div></header>
+<nav aria-label="Secciones"><button onclick="location.hash=ids[m]" data-i=cube>Simuladores</button><button onclick="location.hash='plan'">Plan anual</button><button onclick="location.hash='guias'" data-i=book>Guías</button><button onclick="location.hash='evaluaciones'" data-i=test>Evaluaciones</button><button onclick="location.hash='avance'">Mi avance</button><button class=yellow onclick="openTab(3)" data-i=qr>Código QR</button></nav></div></header>
 <main><div class=flex><div><div class=tag>SIMULADOR 3D</div><h1 id=titleM></h1></div><div class=tabs><button onclick="choose(0)">Torno paralelo</button><button onclick="choose(1)">Fresadora vertical</button></div></div>
 <div class=grid><section><div class=stage><canvas aria-label="Modelo tridimensional. Usa las flechas para girar." tabindex=0></canvas><div class=top><button id=normal onclick="split(false)" data-i=cube>Ensamblada</button><button id=exp onclick="split(true)" data-i=layers>Explosionada</button></div>
 <div class=zoom><button aria-label="Acercar" onclick="scaleBy(1.18)" data-i=plus></button><button aria-label="Alejar" onclick="scaleBy(.85)" data-i=minus></button><button aria-label="Restablecer vista" onclick="reset()" data-i=reset></button></div><div class=bottom data-i=rotate>Arrastra para girar</div></div>
 <div class=bar><button class=yellow id=play onclick="toggle()"></button><label>Velocidad <select id=speed><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div></section>
 <aside><h2>Componentes</h2><p>Selecciona una pieza para identificarla en el modelo y conocer su función.</p><div class=parts></div><div class=info aria-live=polite></div></aside></div>
 <div class=cards><button onclick="openTab(0)" data-i=book><span>Guía de aprendizaje<small>Observación paso a paso</small></span></button><button onclick="openTab(1)" data-i=tool><span>Actividad práctica<small>Calcula el avance</small></span></button><button onclick="openTab(2)" data-i=test><span>Evaluación<small id=score></small></span></button></div>
-<p style="font-size:13px">Modelos didácticos simplificados. Los movimientos y valores son ilustrativos y se usan solo en el simulador.</p></main>
+<p style="font-size:13px">Modelos didácticos simplificados. Los movimientos y valores son ilustrativos y se usan solo en el simulador.</p></main><div role=main id=yearly hidden></div>
 <dialog><div class=flex><h2 id=heading></h2><button onclick="dlg.close()" aria-label=Cerrar>✕</button></div><div id=content></div></dialog>
 <script>
 const $=s=>document.querySelector(s),dlg=$('dialog'),cv=$('canvas'),ctx=cv.getContext('2d'),paths={
@@ -23,7 +26,7 @@ document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegi
 const names=['Torno paralelo','Fresadora vertical'],ids=['torno','fresadora'],parts=[
 [['Cabezal fijo','Aloja el husillo principal y transmite el giro al plato.'],['Plato de garras','Sujeta la pieza y la hace girar con el husillo.'],['Pieza de trabajo','La barra gira frente al filo de la herramienta.'],['Carro y torreta','El carro se desplaza por las guías. La torreta sostiene la herramienta de corte.'],['Contrapunto','Apoya el extremo libre de una pieza larga mediante el punto.'],['Bancada','Sostiene los conjuntos y guía el desplazamiento longitudinal del carro.']],
 [['Columna y base','Sostienen la máquina y mantienen la alineación de los conjuntos.'],['Cabezal','Contiene el mecanismo que transmite el giro al husillo vertical.'],['Husillo','Gira y transmite el movimiento al portaherramientas.'],['Fresa','Sus filos giran y retiran material al avanzar la pieza.'],['Mordaza y pieza','La mordaza mantiene la pieza sujeta mientras la mesa avanza.'],['Mesa de trabajo','Sus ranuras permiten fijar dispositivos. Aquí se desplaza en el eje X.']]]
-let m,sel,run=false,t=0,yaw,pitch,zoom,expl=false,e=0,img,depth,pick,W,H,S,cy,sy,cp,sp,id,offset,dirty=true
+let m=0,sel,run=false,t=0,yaw,pitch,zoom,expl=false,e=0,img,depth,pick,W,H,S,cy,sy,cp,sp,id,offset,dirty=true
 const {sin,cos,PI}=Math
 function project(x,y,z){
  x+=offset[0]*e;y+=offset[1]*e;z+=offset[2]*e
@@ -157,7 +160,7 @@ function result(){
 }
 function choose(i){
  m=i;t=e=0;reset();toggle(false);split(false);result()
- try{history.replaceState(null,'','#'+ids[m])}catch{}
+ if(!view)try{history.replaceState(null,'','#'+ids[m])}catch{}
  $('#titleM').textContent=names[m];document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',m===j))
  $('.parts').innerHTML=parts[m].map(([name],j)=>'<button onclick="selectPart(sel==='+j+'?-1:'+j+')"><b>0'+(j+1)+'</b>'+name+'</button>').join('')
  selectPart(-1)
@@ -174,7 +177,7 @@ const questions=[
 [['¿Qué componente tiene los filos que retiran material?',3,2,4],['¿Qué transmite el giro al portaherramientas?',2,1,5],['¿Qué conjunto mantiene inmóvil la pieza respecto de la mesa?',4,3,0],['¿Qué se desplaza en el eje X durante la animación?',5,2,1]]]
 let step,points,content=$('#content')
 function quiz(){
- if(step===4){try{localStorage.setItem('mec-'+m,points)}catch{}result();content.innerHTML='<h2>'+points+' de 4 respuestas correctas</h2><p>'+points*25+' % de logro. '+(points<4?'Revisa las funciones de las piezas y vuelve a intentarlo.':'Identificaste los cuatro conjuntos.')+'</p><button onclick="openTab(2)">Repetir evaluación</button>';return}
+ if(step===4){saveTask('mec-'+m,String(points));result();content.innerHTML='<h2>'+points+' de 4 respuestas correctas</h2><p>'+points*25+' % de logro. '+(points<4?'Revisa las funciones de las piezas y vuelve a intentarlo.':'Identificaste los cuatro conjuntos.')+'</p><button onclick="openTab(2)">Repetir evaluación</button>';return}
  let [q,c,a,b]=questions[m][step],opts=[[a,c,b],[a,b,c],[c,b,a],[b,c,a]][step]
  content.innerHTML='<div class=tag>'+names[m]+' · '+(step+1)+' / 4</div><h3>'+q+'</h3>'+opts.map(i=>'<button data-opt="'+i+'">'+parts[m][i][0]+'</button>').join('')+'<div id=feedback aria-live=polite></div>'
  content.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
@@ -186,8 +189,8 @@ function quiz(){
 function openTab(i){
  toggle(false);$('#heading').textContent=['Guía de aprendizaje','Actividad práctica','Evaluación','Acceso por QR'][i]
  content.innerHTML='<div class=tag>'+names[m]+'</div>'
- if(i===0)content.innerHTML+='<h3>Distingue el giro del avance</h3><p>Objetivo de la sesión de 15 minutos</p><p>Identifica el elemento que gira, el que avanza y el que sujeta la pieza. Explica cómo trabajan juntos.</p><ol><li>Activa la vista explosionada y gira el modelo. '+(m?'Ubica el cabezal, el husillo y la fresa en el orden de transmisión del giro.':'Sigue el giro desde el cabezal hasta la pieza pasando por el plato.')+'</li><li>Vuelve a la vista ensamblada y reproduce a 0,5×. Observa '+(m?'los filos dorados y el desplazamiento de la mesa.':'las garras del plato y el movimiento del carro.')+'</li><li>Pausa y selecciona '+(m?'la mordaza':'el contrapunto')+'. Explica qué función cumple.</li><li>Dibuja una flecha circular para el giro y una recta para el avance. Rotula tres piezas y entrega tu esquema.</li></ol><p>Comprueba que las dos flechas correspondan a movimientos distintos. La animación repite el recorrido sin simular pérdida de material.</p><button class=dark onclick="dlg.close();split(true)">Explorar componentes</button><button onclick="print()">Imprimir guía</button>'
- if(i===1)content.innerHTML+='<h3>¿Cuánto avanza en un minuto?</h3><p>Observa el movimiento de '+(m?'la mesa':'la herramienta')+' a 0,5× y a 2×. El control cambia solo la reproducción. Para el cálculo usa estos datos ficticios.</p><p>'+(m?'Una fresa de 4 dientes gira a 500 rev/min. El avance por diente es 0,05 mm. Multiplica el avance por diente por el número de dientes y las revoluciones por minuto.':'El plato gira a 600 rev/min y el carro avanza 0,20 mm por revolución. Multiplica el avance por revolución por las revoluciones por minuto.')+'</p><label>Avance en mm/min<input id=answer inputmode=decimal placeholder="Tu resultado"></label><button class=yellow onclick="check()">Comprobar</button><p role=status id=msg></p><button onclick="dlg.close();toggle(true)">Observar movimiento</button>'
+ if(i===0)content.innerHTML+='<h3>Distingue el giro del avance</h3><p>Objetivo de la sesión de 15 minutos</p><p>Identifica el elemento que gira, el que avanza y el que sujeta la pieza. Explica cómo trabajan juntos.</p><ol><li>Activa la vista explosionada y gira el modelo. '+(m?'Ubica el cabezal, el husillo y la fresa en el orden de transmisión del giro.':'Sigue el giro desde el cabezal hasta la pieza pasando por el plato.')+'</li><li>Vuelve a la vista ensamblada y reproduce a 0,5×. Observa '+(m?'los filos dorados y el desplazamiento de la mesa.':'las garras del plato y el movimiento del carro.')+'</li><li>Pausa y selecciona '+(m?'la mordaza':'el contrapunto')+'. Explica qué función cumple.</li><li>Dibuja una flecha circular para el giro y una recta para el avance. Rotula tres piezas y entrega tu esquema.</li></ol><p>Comprueba que las dos flechas correspondan a movimientos distintos. La animación repite el recorrido sin simular pérdida de material.</p><button class=dark onclick="seeMachine(false)">Explorar componentes</button><button onclick="print()">Imprimir guía</button>'
+ if(i===1)content.innerHTML+='<h3>¿Cuánto avanza en un minuto?</h3><p>Observa el movimiento de '+(m?'la mesa':'la herramienta')+' a 0,5× y a 2×. El control cambia solo la reproducción. Para el cálculo usa estos datos ficticios.</p><p>'+(m?'Una fresa de 4 dientes gira a 500 rev/min. El avance por diente es 0,05 mm. Multiplica el avance por diente por el número de dientes y las revoluciones por minuto.':'El plato gira a 600 rev/min y el carro avanza 0,20 mm por revolución. Multiplica el avance por revolución por las revoluciones por minuto.')+'</p><label>Avance en mm/min<input id=answer inputmode=decimal placeholder="Tu resultado"></label><button class=yellow onclick="check()">Comprobar</button><p role=status id=msg></p><button onclick="seeMachine(true)">Observar movimiento</button>'
  if(i===2){step=points=0;quiz()}
  if(i===3){
  const data=atob(["/oalu/wU+ZMQbrKZJLt10GDl26aGVa7BcE0lB/qqqq/gBrqnAM4sd5F4zDcL5bjoKVVUidTYBNQ5f2Iy8rQQnnmu/C/2HrK+kC6vbFeTLgo0Caed6DvFQLkUm3Joe31hM460Mp5ZWfyH0xsevea2Duxeqz9KNCnnj4gh3EAJFLhmbu984f4ARDCUQ/l8rqoQXriTFLqMT4+10TcLmm6IK8bJBZTYSW/rcshvgA==","/oalu/wU+ZMQbrKZJLt10GDl26aGVa7BcE0lB/qqqq/gBrqnAM4sd5F5yDcL5aKQKVVUudTYBNDjf2IyzEQQnnkI/C/2FTK+kC4TDFeTKW81CaeauCvFQKkUm3Jr/3VhM+B0Ap5YCvwH0xmuuea2q0xeqz3FPSnnjKB53EAxlfhmbLls4f4AZMCUQ/h8LqoQXoyTFLqNT4+t0T0Lmu6Ac8bJBdbYSW/pZMhvgA=="][m]);let path=''
@@ -195,9 +198,81 @@ function openTab(i){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="630" height="630" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="'+path+'"/></svg>'
  content.innerHTML+='<p>Escanea para abrir esta máquina en el teléfono o descarga el código para imprimirlo.</p><div id=qr>'+svg+'<a download="'+ids[m]+'.svg" href="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'">Descargar QR</a></div><button onclick="print()">Imprimir</button>'
  }
- if(!dlg.open)dlg.showModal()
+ if(view&&i===0)content.insertAdjacentHTML('beforeend','<button onclick="recordTask(items.findIndex(a=>a.machine===m&&a.action===0),true);dlg.close()">Marcar como realizada</button>');if(!dlg.open)dlg.showModal()
 }
-function check(){let ok=Number($('#answer').value.replace(',','.'))===(m?100:120);$('#msg').textContent=ok?'Correcto. '+(m?'0,05 × 4 × 500 = 100':'0,20 × 600 = 120')+' mm/min. ¿Qué ocurriría si duplicaras las revoluciones y mantuvieras los demás valores?':'Inténtalo otra vez. '+(m?'Primero calcula el avance de una vuelta completa con los cuatro dientes.':'En diez vueltas avanza 2 mm. ¿Cuántos grupos de diez vueltas hay en 600?')}
-function route(){choose(location.hash==='#fresadora'?1:0)}
-addEventListener('hashchange',route);route();requestAnimationFrame(loop)
+function check(){let ok=Number($('#answer').value.replace(',','.'))===(m?100:120);if(ok)recordTask(items.findIndex(a=>a.machine===m&&a.action===1),true);$('#msg').textContent=ok?'Correcto. '+(m?'0,05 × 4 × 500 = 100':'0,20 × 600 = 120')+' mm/min. ¿Qué ocurriría si duplicaras las revoluciones y mantuvieras los demás valores?':'Inténtalo otra vez. '+(m?'Primero calcula el avance de una vuelta completa con los cuatro dientes.':'En diez vueltas avanza 2 mm. ¿Cuántos grupos de diez vueltas hay en 600?')}
+const viewNames=['simuladores','plan','guias','evaluaciones','avance'],yearly=$('#yearly')
+const monthNames=['','','','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']
+const topics=['','','','Reconocimiento de máquinas','Componentes del torno','Avance en el torneado','Repaso del torno','Comparación de movimientos','Componentes de la fresadora','Avance en el fresado','Repaso de la fresadora','Aplicación de cálculos','Cierre del año']
+const items=[
+ [4,'G','Giro y avance del torno',0,0],[5,'G','Calcula el avance del carro',0,1],[6,'E','Componentes del torno',0,2],
+ [7,'G','Compara las dos máquinas',0,4],[8,'G','Movimientos de la fresadora',1,0],[9,'G','Calcula el avance de la mesa',1,1],[10,'E','Componentes de la fresadora',1,2],
+ [11,'G','Dos formas de calcular el avance',1,5],[12,'E','Desafío final de mecanizado',1,6]
+].map(([month,type,title,machine,action])=>({month,type,title,machine,action,key:'lab-'+machine+'-'+action}))
+let view=0,period=0,pending=false,catalogStatus='Buscando materiales del curso…',storageOK=true
+const mem=new Map()
+function stored(key){try{return localStorage.getItem(key)}catch{storageOK=false;return mem.get(key)}}
+function saveTask(key,value){mem.set(key,value);try{localStorage.setItem(key,value)}catch{storageOK=false}}
+function completed(a){return a.action===2?stored('mec-'+a.machine)!=null:stored(a.key)==='1'}
+function safeLabel(s){let span=document.createElement('span');span.textContent=s;return span.innerHTML}
+async function loadFiles(){
+ try{
+ let res=await fetch('./materiales.json',{cache:'no-cache'});if(!res.ok)throw Error()
+ let docs=await res.json()
+ for(let path of docs){
+ let match=/^[/]([GE])-(0[3-9]|1[012])-([^/]+)[.](pdf|docx?|xlsx?|pptx?|txt|odt|ods|odp|png|jpe?g)$/i.exec(path)
+ if(!match)continue
+ let [full,type,mo,title,ext]=match
+ items.push({month:+mo,type:type.toUpperCase(),title:title.replace(/[-_]+/g,' '),file:encodeURIComponent(path.slice(1)),ext:ext.toUpperCase(),key:'archivo-'+path})
+ }
+ catalogStatus=''
+ }catch{catalogStatus='Solo se muestran actividades integradas. Conéctate y recarga para consultar los archivos del curso.'}
+ if(view)renderTasks()
+}
+function route(){
+ if(m===undefined)m=0;
+ let hash=location.hash.slice(1);view=Math.max(0,viewNames.indexOf(hash));if(dlg.open)dlg.close();toggle(false)
+ $('main').hidden=!!view;yearly.hidden=!view
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',view===i);if(i===5)b.hidden=!!view})
+ if(!view){choose(hash==='fresadora'?1:0);return}
+ period=0;pending=false
+ yearly.innerHTML='<div class=tag>MÁQUINAS Y HERRAMIENTAS · MARZO A DICIEMBRE</div><div class=flex><h1>'+['','Plan anual','Guías de trabajo','Evaluaciones','Mi avance'][view]+'</h1><select aria-label="Filtrar por período" id=period><option value=0>Todo el año</option><option value=1>Primer semestre</option><option value=2>Segundo semestre</option>'+monthNames.map((name,i)=>name?'<option value='+i+'>'+name+'</option>':'').join('')+'</select><select aria-label="Filtrar por estado" id=statusFilter><option value=0>Todos los estados</option><option value=1>Solo pendientes</option></select></div><p>'+['','Sigue la secuencia sugerida o elige el mes que esté trabajando tu curso.','Abre cada guía y marca Realizada al terminar el trabajo.','Los cuestionarios guardan el último puntaje. Marca las evaluaciones en archivo después de entregarlas.','Revisa tus actividades y resultados. Puedes imprimir este registro para compartirlo con tu docente.'][view]+'</p><div id=tasks></div><details class=panel><summary>Docentes · Añadir guías y evaluaciones</summary><p>1. Nombra el archivo con G para guía o E para evaluación, el mes con dos cifras y el título. Ejemplos para mayo y octubre.</p><p><code>G-05-Medicion-de-ejes.pdf</code></p><p><code>E-10-Fresado.docx</code></p><p>2. Abre GitHub con una cuenta que pueda editar el repositorio. Sube los archivos a la raíz de main y confirma con Commit changes.</p><a class=dark href="https://github.com/josevenegas110711-ui/laboratorio-mecanica-industrial/upload/main" target=_blank rel=noopener>Subir archivos en GitHub ↗</a><p>3. Espera a que GitHub Pages termine de publicar y recarga esta página. Se aceptan PDF, Word, Excel, PowerPoint, ODT, ODS, ODP, TXT, PNG y JPG. Usa un nombre distinto para cada actividad.</p><p>Todo archivo subido es público de inmediato en el repositorio. Sube las pruebas cuando corresponda aplicarlas. Evita incluir datos personales, notas o solucionarios.</p></details>'
+ $('#period').onchange=a=>{period=+a.target.value;renderTasks()};$('#statusFilter').onchange=a=>{pending=!!+a.target.value;renderTasks()};renderTasks();window.scrollTo(0,0)
+}
+function renderTasks(){
+ if(!view)return
+ let months=monthNames.map((_,i)=>i).filter(i=>i>=3&&(!period||(period===1?i<=7:period===2?i>=8:i===period)))
+ let list=items.filter(a=>months.includes(a.month)&&(view!==2||a.type==='G')&&(view!==3||a.type==='E')).sort((a,b)=>a.month-b.month||a.title.localeCompare(b.title,'es'))
+ let n=list.filter(completed).length,next=list.find(a=>!completed(a))
+ let html='<div class=meter><div class=flex><b>'+n+' de '+list.length+' actividades realizadas</b><small>'+(list.length?Math.round(100*n/list.length)+' %':'Sin actividades')+'</small></div><progress aria-label="Progreso del período" value='+n+' max='+Math.max(1,list.length)+'></progress></div>'
+ if(catalogStatus)html+='<p class=notice>'+catalogStatus+'</p>'
+ if(next)html+='<p><strong>Siguiente actividad</strong> · '+monthNames[next.month]+' · '+safeLabel(next.title)+'</p>'
+ if(view===4)html+='<button onclick="print()">Imprimir mi avance</button>'
+ html+='<p style="font-size:13px">'+(storageOK?'El avance se guarda solo en este navegador. Si compartes equipo, usa un perfil de navegador propio.':'El navegador bloqueó el almacenamiento. Los cambios se perderán al recargar.')+'</p>'
+ let count=0
+ for(let month of months){let group=list.filter(a=>a.month===month&&(!pending||!completed(a)))
+ if(!group.length)continue
+ count++;html+='<section class=panel><div class=tag>SEMESTRE '+(month<=7?1:2)+' · '+monthNames[month].toUpperCase()+'</div><h2>'+topics[month]+'</h2>'
+ for(let a of group){let i=items.indexOf(a),done=completed(a),quizItem=a.action===2
+ let status=quizItem&&done?'Último resultado · '+stored('mec-'+a.machine)+'/4':done?'Realizada':'Pendiente'
+ html+='<div class=task><div><strong>'+safeLabel(a.title)+'</strong><small>'+(a.type==='G'?'Guía':'Evaluación')+' · '+(a.ext|| (quizItem?'4 preguntas':a.action===6?'Respuesta numérica':'Actividad interactiva'))+' · <span class="'+(done?'done':'')+'">'+safeLabel(status)+'</span></small></div>'
+ if(!quizItem&&a.action!==6)html+='<label><input aria-label="Marcar actividad '+(i+1)+' como realizada" type=checkbox onchange="recordTask('+i+',this.checked)" '+(done?'checked':'')+'>Realizada</label>'
+ html+=(a.file?'<a class=dark target=_blank rel=noopener href="./'+a.file+'">Abrir '+a.ext+' ↗</a>':'<button class=dark onclick="launchTask('+i+')">'+(a.type==='E'?(done?'Reintentar':'Responder'):'Abrir guía')+'</button>')+'</div>'
+ }html+='</section>'}
+ if(!count)html+='<p class=panel>'+(list.length?'No quedan actividades pendientes en esta selección.':'No hay materiales publicados para esta selección. Prueba con otro período.')+'</p>'
+ $('#tasks').innerHTML=html
+}
+function recordTask(i,done){saveTask(items[i].key,done?'1':'0');renderTasks()}
+function launchTask(i){
+ const a=items[i];choose(a.machine)
+ if(a.action<=2){openTab(a.action);return}
+ $('#heading').textContent=a.title
+ let text=a.action===4?'<p>En tu cuaderno, dibuja un eje y una placa plana. ¿Qué máquina usarías para cilindrar el eje y cuál para planear la placa?</p><ol><li>Observa cada simulador a 0,5×.</li><li>En cada dibujo rotula la herramienta y la pieza. Traza una flecha para el giro y otra para el avance.</li><li>Explica por qué cambia el elemento que gira y cómo se sujeta la pieza.</li></ol><p>Entrega ambos dibujos y dos justificaciones.</p><button onclick="location.hash=ids[0]">Ver torno</button><button onclick="location.hash=ids[1]">Ver fresadora</button>':a.action===5?'<p>En el torno, multiplica el avance por vuelta por las revoluciones por minuto. En la fresadora, multiplica el avance por diente por los dientes y por las revoluciones por minuto.</p><ol><li>Calcula el avance de un torno a 400 rev/min con 0,15 mm por vuelta.</li><li>Compara con una fresa de 3 dientes a 500 rev/min y 0,04 mm por diente.</li><li>Duplica las revoluciones de ambas máquinas. Registra los cuatro valores en mm/min.</li></ol><details><summary>Comprueba tus resultados</summary><p>En ambos casos obtienes 60 mm/min y luego 120 mm/min. Explica por qué coinciden.</p></details>':'<p>En el simulador, un torno trabaja a 500 rev/min y avanza 0,16 mm por vuelta. Una fresa de 4 dientes gira a 600 rev/min y avanza 0,05 mm por diente.</p><p>¿Cuántos mm/min más avanza la mesa de la fresadora que el carro del torno?</p><label>Diferencia en mm/min<input id=diff inputmode=decimal></label><button class=yellow id=verify>Comprobar</button><p role=status id=response></p>'
+ content.innerHTML='<div class=tag>'+monthNames[a.month]+' · EJERCICIO VIRTUAL</div>'+text+'<button onclick="print()">Imprimir</button>'
+ if(a.action===6)$('#verify').onclick=()=>{const ok=Number($('#diff').value.replace(',','.'))===40;if(ok)recordTask(i,true);$('#response').textContent=ok?'Correcto. La mesa avanza 120 mm/min y el carro 80 mm/min. La diferencia es 40 mm/min.':'Calcula primero cada avance por minuto. Recuerda multiplicar por los cuatro dientes de la fresa.'}
+ dlg.showModal()
+}
+dlg.addEventListener('close',()=>{if(view)renderTasks()})
+function seeMachine(mode){dlg.close();if(view){location.hash=ids[m];window.addEventListener('hashchange',()=>mode?toggle(true):split(true),{once:true})}else if(mode)toggle(true);else split(true)}
+addEventListener('hashchange',route);route();requestAnimationFrame(loop);loadFiles()
 </script></html>
