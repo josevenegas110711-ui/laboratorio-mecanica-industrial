@@ -1,0 +1,21 @@
+LABORATORIO VIRTUAL DE MECÁNICA INDUSTRIAL
+Guía de trabajo 01 · Marzo · 25 minutos
+Reconocimiento de máquinas y herramientas
+
+Objetivo
+Distinguir el movimiento de giro y el avance en el torno y la fresadora.
+
+1. Antes de explorar, escribe cuál de las dos máquinas elegirías para
+   obtener una superficie cilíndrica. Explica tu elección en una frase.
+2. Abre el torno en https://josevenegas110711-ui.github.io/laboratorio-mecanica-industrial/#torno
+   Selecciona la vista explosionada y localiza el plato y la torreta.
+   Reproduce la animación a 0,5×. ¿Qué gira y qué avanza?
+3. Repite la observación en https://josevenegas110711-ui.github.io/laboratorio-mecanica-industrial/#fresadora
+   Localiza la fresa, la mordaza y la mesa. ¿Qué cambia respecto del torno?
+4. En tu cuaderno, dibuja una tabla con las columnas máquina, elemento
+   que gira, elemento que avanza y dispositivo de sujeción. Completa
+   una fila por máquina y revisa tu respuesta inicial.
+
+Entrega la tabla y la justificación a tu docente. Comprueba que en
+cada fila identificaste los dos movimientos y la sujeción de la pieza.
+Marca la guía como realizada en Mi avance al terminar.
