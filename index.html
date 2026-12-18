@@ -1,0 +1,203 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Laboratorio Virtual de Mecánica Industrial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#16273c;font:15px Arial,sans-serif}header{background:#102238;color:white}main,.row{width:min(1240px,93%);margin:auto}.row,nav,button,.flex,.tabs,.bar{display:flex;align-items:center;gap:10px}.row{min-height:84px;gap:16px}.brand{font-size:19px;font-weight:700;letter-spacing:-.4px;flex:1}.brand small{display:block;color:#bbc9db;font-size:13px;margin-top:6px;font-weight:400;letter-spacing:.15px}button,select,input,a{font:inherit;color:inherit}button,select,a{cursor:pointer;border:1px solid #d7dfe7;background:white;border-radius:9px;padding:11px 16px;font-weight:600;font-size:14px;justify-content:center}button:hover,a:hover{filter:brightness(.95);border-color:#8696ac}svg{width:19px;height:19px;flex:none}header button{background:transparent;border:none;color:#cfdae8;padding:12px}header button:hover,header button.on{background:#263a51;color:white}.yellow,header .yellow:hover{background:#ffbe37;color:#142238;border-color:transparent}main{padding:32px 0}.flex,.bar{justify-content:space-between;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:34px;letter-spacing:-1.2px}h2{font-size:20px}p,li{line-height:1.55;color:#506177;margin:9px 0}.tabs{background:#e4e9f0;padding:4px;border-radius:11px;gap:3px}.tabs button{background:none;border:none;color:#58697c}.tabs .on{background:white;box-shadow:0 1px 4px #15274422;color:#152744}.grid{display:grid;grid-template-columns:1fr 345px;gap:22px;margin-top:22px}section,aside,dialog{background:white;border:1px solid #dbe2ea;border-radius:16px;overflow:hidden;box-shadow:0 3px 8px #21375406}section{min-width:0;display:flex;flex-direction:column}.stage{position:relative;flex:1;min-height:460px;background:radial-gradient(#cfd8e3 .8px,transparent 1px) 0 0/20px 20px,linear-gradient(#fafdff,#e8eef5)}canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab;filter:drop-shadow(0 14px 9px #11263f29)}.top,.bottom,.zoom{position:absolute;display:flex;align-items:center;gap:7px}.top{left:18px;top:18px}.zoom{right:16px;bottom:16px;flex-direction:column}.zoom button{padding:9px}.bottom{left:18px;bottom:22px;font-size:13px;color:#536579;pointer-events:none}.dark,.top .on{background:#172d47;color:white;border-color:transparent}.bar{padding:17px 20px;border-top:1px solid #dae2ec}.bar button{min-width:136px}.bar label{display:flex;align-items:center;gap:10px;font-size:14px}aside,dialog{padding:23px}aside p{font-size:14px}.parts{display:grid;gap:7px;margin:18px 0}.parts button{justify-content:start;padding:9px;gap:12px}.parts button:after{content:'›';margin-left:auto;color:#758699;font-size:19px}.parts b{font:600 13px monospace;background:#edf2f7;padding:6px;border-radius:5px}.parts .on{background:#fff7e5;border-color:#efae22}.on b{background:#ffc34b}.info{padding:15px;background:#f1f5f9;border-radius:10px;min-height:107px}.info p{margin-bottom:0}.tag{font:700 12px monospace;letter-spacing:1px;color:#456083;margin-bottom:8px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.cards button{padding:20px;text-align:left;justify-content:start;font-size:16px;gap:14px;border-radius:13px}.cards svg{width:26px;height:26px;color:#276291}.cards small{display:block;margin-top:5px;color:#5d6f84;font-weight:400}.cards button:after{content:'→';margin-left:auto}dialog{width:min(510px,94%);color:inherit;overflow:auto;max-height:90dvh}dialog::backdrop{background:#09192daa}#content{margin-top:18px}#content button,input{margin:9px 0;width:100%}input{padding:12px;border:1px solid #aebacd;border-radius:8px}#qr svg{width:230px;height:230px;display:block;margin:auto}a{display:block;text-align:center}.correct{background:#dcf9e8}.wrong{background:#ffe0dc}
+@media(max-width:950px){.row{flex-wrap:wrap;padding:15px 0;gap:10px}nav{width:100%;justify-content:center}.grid{grid-template-columns:1fr}.cards button{padding:12px}.parts{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.brand{font-size:16px}.brand small{font-size:11px}nav{gap:2px;justify-content:space-between}nav button{padding:9px 6px;font-size:12px;gap:3px}nav svg{display:none}main{padding:19px 0}h1{font-size:27px}.tabs{width:100%}.tabs button{flex:1;padding:11px 2px;font-size:13px}.stage{min-height:345px}.top{left:9px;top:10px}.top button,.bar button,select{padding:9px;font-size:12px}.zoom{flex-direction:row;bottom:10px;right:9px}.bottom{left:9px;font-size:11px}.bar{padding:12px}.bar button{min-width:108px}.bar label{font-size:12px}.cards{grid-template-columns:1fr}aside{padding:15px}.parts button{font-size:12px;gap:5px;padding:6px}.parts button:after{display:none}.grid{margin-top:12px}}
+@media print{body:has(dialog[open])>*:not(dialog){display:none}dialog[open]{position:static;max-height:none;width:100%;border:none}dialog button,dialog a{display:none}}
+</style>
+<header><div class=row><svg style="width:45px;height:48px" viewBox="0 0 48 52"><path fill="#ffbe37" d="M24 1L46 14V38L24 51L2 38V14Z"/><path fill="#102238" d="M24 10L38 18V34L24 42L10 34V18Z"/><circle cx="24" cy="26" r="8" fill="#ffbe37"/></svg><div class=brand>Laboratorio Virtual de Mecánica Industrial<small>Educación Técnico-Profesional · Mención Máquinas y Herramientas</small></div>
+<nav><button class=on onclick="choose(m)" data-i="cube">Simuladores</button><button onclick="openTab(0)" data-i="book">Guías</button><button onclick="openTab(2)" data-i="test">Evaluación</button><button class=yellow onclick="openTab(3)" data-i="qr">Código QR</button></nav></div></header>
+<main><div class=flex><div><div class=tag>SIMULADOR 3D</div><h1 id=titleM></h1></div><div class=tabs><button onclick="choose(0)">Torno paralelo</button><button onclick="choose(1)">Fresadora vertical</button></div></div>
+<div class=grid><section><div class=stage><canvas aria-label="Modelo tridimensional. Usa las flechas para girar." tabindex=0></canvas><div class=top><button id=normal onclick="split(false)" data-i=cube>Ensamblada</button><button id=exp onclick="split(true)" data-i=layers>Explosionada</button></div>
+<div class=zoom><button aria-label="Acercar" onclick="scaleBy(1.18)" data-i=plus></button><button aria-label="Alejar" onclick="scaleBy(.85)" data-i=minus></button><button aria-label="Restablecer vista" onclick="reset()" data-i=reset></button></div><div class=bottom data-i=rotate>Arrastra para girar</div></div>
+<div class=bar><button class=yellow id=play onclick="toggle()"></button><label>Velocidad <select id=speed><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div></section>
+<aside><h2>Componentes</h2><p>Selecciona una pieza para identificarla en el modelo y conocer su función.</p><div class=parts></div><div class=info aria-live=polite></div></aside></div>
+<div class=cards><button onclick="openTab(0)" data-i=book><span>Guía de aprendizaje<small>Observación paso a paso</small></span></button><button onclick="openTab(1)" data-i=tool><span>Actividad práctica<small>Calcula el avance</small></span></button><button onclick="openTab(2)" data-i=test><span>Evaluación<small id=score></small></span></button></div>
+<p style="font-size:13px">Modelos didácticos simplificados. Los movimientos y valores son ilustrativos y se usan solo en el simulador.</p></main>
+<dialog><div class=flex><h2 id=heading></h2><button onclick="dlg.close()" aria-label=Cerrar>✕</button></div><div id=content></div></dialog>
+<script>
+const $=s=>document.querySelector(s),dlg=$('dialog'),cv=$('canvas'),ctx=cv.getContext('2d'),paths={
+cube:'M12 2 22 7v10l-10 5-10-5V7z M2 7l10 5 10-5M12 12v10',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',test:'M8 4H4v18h16V4h-4M8 2h8v5H8z M8 14l3 3 5-6',tool:'M21 3l-5 5-2-2 4-5a6 6 0 0 0-8 8L2 17a3 3 0 0 0 5 5l8-9a7 7 0 0 0 6-10Z',qr:'M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM15 15h3v3h4v4M15 21v1M22 14v1',layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',plus:'M5 12h14M12 5v14',minus:'M5 12h14',reset:'M3 10a9 9 0 1 1 1 7M3 4v6h6',rotate:'M7 8C-2 9 0 17 12 17s14-8 5-9M9 14l4 3-4 3',play:'M6 4v16l13-8Z',pause:'M8 4v16M16 4v16'}
+function icon(i){return '<svg viewBox="0 0 24 24" fill="'+(i=='play'?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="'+paths[i]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.i)))
+const names=['Torno paralelo','Fresadora vertical'],ids=['torno','fresadora'],parts=[
+[['Cabezal fijo','Aloja el husillo principal y transmite el giro al plato.'],['Plato de garras','Sujeta la pieza y la hace girar con el husillo.'],['Pieza de trabajo','La barra gira frente al filo de la herramienta.'],['Carro y torreta','El carro se desplaza por las guías. La torreta sostiene la herramienta de corte.'],['Contrapunto','Apoya el extremo libre de una pieza larga mediante el punto.'],['Bancada','Sostiene los conjuntos y guía el desplazamiento longitudinal del carro.']],
+[['Columna y base','Sostienen la máquina y mantienen la alineación de los conjuntos.'],['Cabezal','Contiene el mecanismo que transmite el giro al husillo vertical.'],['Husillo','Gira y transmite el movimiento al portaherramientas.'],['Fresa','Sus filos giran y retiran material al avanzar la pieza.'],['Mordaza y pieza','La mordaza mantiene la pieza sujeta mientras la mesa avanza.'],['Mesa de trabajo','Sus ranuras permiten fijar dispositivos. Aquí se desplaza en el eje X.']]]
+let m,sel,run=false,t=0,yaw,pitch,zoom,expl=false,e=0,img,depth,pick,W,H,S,cy,sy,cp,sp,id,offset,dirty=true
+const {sin,cos,PI}=Math
+function project(x,y,z){
+ x+=offset[0]*e;y+=offset[1]*e;z+=offset[2]*e
+ let d=z*cy+x*sy
+ return [W/2+S*(x*cy-z*sy),H*.525-S*(y*cp-d*sp),d*cp+y*sp]
+}
+function triangle(a,b,c,col){
+ let dx=b[0]-a[0],dy=b[1]-a[1],xx=c[0]-a[0],yy=c[1]-a[1],det=dx*yy-dy*xx
+ if(Math.abs(det)<.01)return
+ let x0=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0]))),x1=Math.min(W-1,Math.max(a[0],b[0],c[0])),y1=Math.min(H-1,Math.max(a[1],b[1],c[1]))
+ for(let y=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1])));y<=y1;y++){
+ let u=((x0-a[0])*yy-(y-a[1])*xx)/det,v=((y-a[1])*dx-(x0-a[0])*dy)/det
+ for(let x=x0,k=y*W+x;x<=x1;x++,k++,u+=yy/det,v-=dy/det){
+ if(u<-.00001||v<-.00001||u+v>1.00001)continue
+ let d=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2])
+ if(d>depth[k]){depth[k]=d;pick[k]=id;pixels[k]=col}
+ }}
+}
+let pixels
+function face(a,b,c,d,color){
+ let x=(b[0]-a[0])/S,y=(a[1]-b[1])/S,z=b[2]-a[2],u=(c[0]-a[0])/S,v=(a[1]-c[1])/S,w=c[2]-a[2]
+ let nx=y*w-z*v,ny=z*u-x*w,nz=x*v-y*u
+ let l=Math.hypot(nx,ny,nz)||1
+ let shade=.51+.55*Math.max(0,(-.42*nx+.78*ny+.46*nz)/l)+.29*Math.pow(Math.max(0,(-.24*nx+.45*ny+.86*nz)/l),16)
+ if(sel===id)color=0xffb129
+ let f=n=>Math.min(255,Math.round((n&255)*shade))
+ let col=0xff000000|f(color>>16)|f(color>>8)<<8|f(color)<<16
+ triangle(a,b,c,col);if(d)triangle(a,c,d,col)
+}
+const blue=0x367696,navy=0x22455e,steel=0xb5c5d1,light=0xe6edf1,black=0x313e4d,red=0xe34c34,gold=0xe99b38
+function group(i,...pos){id=i;offset=pos}
+function box(x,y,z,w,h,d,col,ang=0){
+ let p=[]
+ for(let i=0;i<8;i++){let a=(i&2?1:-1)*h/2,b=(i&4?1:-1)*d/2;p.push(project(x+(i&1?1:-1)*w/2,y+a*cos(ang)-b*sin(ang),z+a*sin(ang)+b*cos(ang)))}
+ for(let [a,b,c,d] of [[4,5,7,6],[0,2,3,1],[2,6,7,3],[0,1,5,4],[1,3,7,5],[0,4,6,2]])face(p[a],p[b],p[c],p[d],col)
+}
+function rod(x,y,z,r,len,col,axis=0,r2=r){
+ let last,prev,A,B
+ function pt(a,b,c){return axis==0?project(x+a,y+b,z+c):axis==1?project(x+c,y+a,z+b):project(x+b,y+c,z+a)}
+ A=pt(-len/2,0,0);B=pt(len/2,0,0)
+ let n=r>.25?40:16
+ for(let i=0;i<=n;i++){let a=i*2*PI/n,p=pt(-len/2,r*cos(a),r*sin(a)),q=pt(len/2,r2*cos(a),r2*sin(a))
+ if(i){face(last,p,q,prev,col);face(A,p,last,null,col);face(B,prev,q,null,col)}
+ last=p;prev=q}
+}
+function wheel(x,y,z,r){
+ rod(x,y,z,r,.15,black,2);rod(x,y,z+.08,r*.78,.05,steel,2);rod(x,y,z+.14,r*.34,.12,black,2);rod(x,y-r*.64,z+.21,.063,.26,black,2)
+}
+function lathe(){
+ group(5,0,-1.4,0)
+ for(let x of [-3.43,3.48]){
+ box(x,-1.54,0,1.8,2,1.84,blue);box(x,-2.5,0,2,.18,2,black);box(x,-1.55,.93,1.46,1.51,.07,navy);box(x,-1.55,.98,1.35,1.4,.05,blue)
+ for(let i=0;i<5;i++)box(x,-1.87+i*.11,1.02,.83,.04,.04,navy)}
+ box(0,-.6,0,9.1,.74,2,navy);box(0,-.27,0,9.15,.17,2.08,steel)
+ for(let z of [-.65,.65])box(0,-.12,z,9,.15,.32,light)
+ rod(0,-.59,1.1,.09,8.9,steel);rod(0,-.89,1.1,.07,8.9,steel)
+ group(0,-1.8,.65,0)
+ box(-3.43,1.08,0,2.16,2.46,1.96,blue);box(-3.43,2.33,0,2.2,.12,2,navy)
+ box(-3.43,1.37,1,1.84,1.37,.09,navy);box(-3.43,1.38,1.055,1.72,1.25,.04,steel)
+ for(let i=0;i<3;i++){let x=-4+i*.56;rod(x,1.63,1.14,.18,.18,black,2);box(x,1.67,1.24,.04,.18,.04,light);rod(x,1.03,1.15,.105,.16,[red,0x39ba93,black][i],2)}
+ for(let i=0;i<6;i++)box(-3.46,.17+i*.065,1,1.33,.028,.04,black)
+ rod(-2.23,1.36,0,.65,.29,black)
+ group(1,-.65,1.36,0)
+ rod(-1.84,1.36,0,.84,.55,steel);rod(-1.55,1.36,0,.72,.08,black);rod(-1.49,1.36,0,.66,.07,steel)
+ for(let i=0;i<3;i++){let a=t+i*2*PI/3;box(-1.32,1.36+.55*cos(a),.55*sin(a),.3,.44,.24,black,a);rod(-1.43,1.36+.54*cos(a+1),.54*sin(a+1),.05,.08,black)}
+ group(2,0,2.1,0)
+ rod(.45,1.36,0,.33,3.82,light);box(.56,1.36+.329*cos(t),.329*sin(t),3.34,.01,.044,navy,t)
+ group(4,1.7,.85,0)
+ box(3.51,.15,0,1.55,.4,1.64,navy);box(3.54,.8,0,1.12,1.1,1.1,blue);rod(3.47,1.36,0,.53,1.44,blue);rod(2.65,1.36,0,.21,.34,steel);rod(2.41,1.36,0,.01,.16,steel,0,.2);rod(4.3,1.36,0,.12,.34,steel);rod(4.49,1.36,0,.42,.14,black);rod(4.65,1.68,0,.067,.29,black)
+ group(3,.4,.4,2.8)
+ let x=.75+.94*cos(t*.16)
+ box(x,.09,.38,1.61,.28,2.24,steel);box(x,-.46,1.34,1.65,1,.37,blue);wheel(x-.31,-.46,1.61,.36);wheel(x+.46,-.43,1.61,.21)
+ box(x,.36,.77,1.2,.28,1.8,navy);box(x,.57,.85,.93,.17,1.37,steel);box(x,.9,.98,.64,.65,.63,black);box(x,1.3,.98,.84,.16,.84,steel)
+ box(x-.3,1.31,.68,.15,.14,.74,gold)
+ for(let a of [-.26,.26])for(let b of [.76,1.22])rod(x+a,1.45,b,.068,.15,black,1)
+ rod(x,1.51,1,.095,.29,black,1);rod(x+.32,1.64,1,.052,.68,steel);rod(x+.68,1.64,1,.09,.23,black)
+}
+function mill(){
+ group(0,0,-.75,-1.2)
+ box(0,-2.7,0,3.44,.36,3.53,navy);box(0,-2.43,0,3.13,.23,3.24,blue);box(0,.05,-1,1.83,4.9,1.46,blue)
+ for(let x of [-.64,.64])box(x,-.35,-.22,.24,3.86,.14,steel)
+ box(0,-1.7,.55,2.28,1.18,1.77,blue);wheel(.44,-1.63,1.49,.34)
+ group(1,0,1.45,-.2)
+ box(0,2.03,0,1.65,.77,3.65,navy);box(0,1.59,1,1.46,1.43,1.49,blue);rod(0,2.72,1,.6,.64,blue,1)
+ for(let i=0;i<5;i++)rod(0,2.51+i*.105,1,.64,.045,navy,1)
+ box(0,1.67,1.77,1.12,.56,.06,black);for(let x of [-.31,0,.31])rod(x,1.68,1.86,.1,.13,x?red:steel,2)
+ group(2,3.4,1.3,.3)
+ rod(0,.68,1,.42,.52,steel,1);rod(0,.37,1,.31,.26,black,1);rod(.29*cos(t),.37,1+.29*sin(t),.045,.22,light,1)
+ group(3,3.5,.3,.3)
+ rod(0,.02,1,.16,.46,steel,1)
+ for(let i=0;i<4;i++)for(let j=0;j<10;j++){let a=t+i*PI/2+j*.09;rod(.14*cos(a),-.185+j*.044,1+.14*sin(a),.052,.05,gold,1)}
+ let x=.86*cos(t*.2)
+ group(4,-2,.5,1)
+ box(x,-.36,1,2.38,.37,.74,light);box(x,-.59,1,2.7,.18,1.44,black)
+ for(let z of [.48,1.52])box(x,-.41,z,2.65,.28,.3,navy)
+ group(5,0,-.5,1.7)
+ box(x,-.95,1,5.91,.45,1.96,navy)
+ for(let j=0;j<5;j++)box(x,-.714,.2+j*.4,5.92,.07,.32,steel)
+ rod(x,-.95,1,.1,6.7,steel)
+ for(let a of [-1,1]){rod(x+3.34*a,-.95,1,.38,.12,black);rod(x+3.47*a,-.69,1,.06,.29,black)}
+}
+function draw(){
+ let r=Math.min(1.6,devicePixelRatio),w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r)
+ if(!w||!h)return
+ if(w!==W||h!==H){cv.width=W=w;cv.height=H=h;img=ctx.createImageData(W,H);pixels=new Uint32Array(img.data.buffer);depth=new Float32Array(W*H);pick=new Int8Array(W*H)}
+ pixels.fill(0);depth.fill(-Infinity);pick.fill(-1)
+ S=Math.min(W/(m?9.8:11.5),H/(m?9:8.6))*zoom/(1+.42*e)
+ cy=cos(yaw);sy=sin(yaw);cp=cos(pitch);sp=sin(pitch)
+ m?mill():lathe();ctx.putImageData(img,0,0)
+}
+let prev=0
+function loop(now){
+ let dt=Math.min(.065,(now-prev)/1000);prev=now
+ if(run){t+=dt*3*Number($('#speed').value);dirty=true}
+ if(e!==+expl){e+=Math.sign(+expl-e)*Math.min(dt*2,Math.abs(+expl-e));dirty=true}
+ if(dirty){draw();dirty=false}
+ requestAnimationFrame(loop)
+}
+function reset(){yaw=m?.55:.48;pitch=.32;zoom=1;dirty=true}
+function scaleBy(n){zoom=Math.max(.5,Math.min(3,zoom*n));dirty=true}
+function split(b){expl=b;$('#normal').classList.toggle('on',!b);$('#exp').classList.toggle('on',b);if(b)toggle(false)}
+function toggle(v=!run){run=v;if(run)split(false);$('#play').innerHTML=run?icon('pause')+'Pausar':icon('play')+'Reproducir'}
+function selectPart(i){
+ sel=i;dirty=true
+ document.querySelectorAll('.parts button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)})
+ $('.info').innerHTML=i<0?'<strong>Movimiento principal</strong><p>'+(m?'La fresa gira mientras la mesa desplaza la pieza.':'El plato hace girar la pieza mientras el carro desplaza la herramienta.')+'</p>':'<strong>'+parts[m][i][0]+'</strong><p>'+parts[m][i][1]+'</p>'
+}
+function result(){
+ let s;try{s=localStorage.getItem('mec-'+m)}catch{}
+ $('#score').textContent=s?'Último resultado · '+s+'/4':'4 preguntas por máquina'
+}
+function choose(i){
+ m=i;t=e=0;reset();toggle(false);split(false);result()
+ try{history.replaceState(null,'','#'+ids[m])}catch{}
+ $('#titleM').textContent=names[m];document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',m===j))
+ $('.parts').innerHTML=parts[m].map(([name],j)=>'<button onclick="selectPart(sel==='+j+'?-1:'+j+')"><b>0'+(j+1)+'</b>'+name+'</button>').join('')
+ selectPart(-1)
+}
+let drag
+cv.onpointerdown=a=>{cv.setPointerCapture(a.pointerId);drag=[a.clientX,a.clientY,yaw,pitch]}
+cv.onpointermove=a=>{if(!drag)return;let [x,y,u,v]=drag;yaw=u-(a.clientX-x)*.01;pitch=Math.max(-1.45,Math.min(1.45,v+(a.clientY-y)*.01));dirty=true}
+cv.onpointercancel=()=>drag=null
+cv.onpointerup=a=>{if(drag&&Math.hypot(a.clientX-drag[0],a.clientY-drag[1])<6){let k=pick[Math.floor(a.offsetY*H/cv.clientHeight)*W+Math.floor(a.offsetX*W/cv.clientWidth)];selectPart(k>=0&&sel!==k?k:-1)}drag=null}
+cv.onkeydown=a=>{if(!a.key.startsWith('Arrow'))return;a.preventDefault();yaw+=a.key=='ArrowLeft'?.15:a.key=='ArrowRight'?-.15:0;pitch+=a.key=='ArrowUp'?.12:a.key=='ArrowDown'?-.12:0;dirty=true}
+new ResizeObserver(()=>dirty=true).observe(cv)
+const questions=[
+[['¿Qué elemento mantiene sujeta la barra durante el giro?',1,0,4],['¿Qué conjunto desplaza la herramienta a lo largo de la pieza?',3,5,1],['¿Qué componente sirve de apoyo al extremo libre de la barra?',4,0,3],['¿Dónde están las guías longitudinales del carro?',5,2,4]],
+[['¿Qué componente tiene los filos que retiran material?',3,2,4],['¿Qué transmite el giro al portaherramientas?',2,1,5],['¿Qué conjunto mantiene inmóvil la pieza respecto de la mesa?',4,3,0],['¿Qué se desplaza en el eje X durante la animación?',5,2,1]]]
+let step,points,content=$('#content')
+function quiz(){
+ if(step===4){try{localStorage.setItem('mec-'+m,points)}catch{}result();content.innerHTML='<h2>'+points+' de 4 respuestas correctas</h2><p>'+points*25+' % de logro. '+(points<4?'Revisa las funciones de las piezas y vuelve a intentarlo.':'Identificaste los cuatro conjuntos.')+'</p><button onclick="openTab(2)">Repetir evaluación</button>';return}
+ let [q,c,a,b]=questions[m][step],opts=[[a,c,b],[a,b,c],[c,b,a],[b,c,a]][step]
+ content.innerHTML='<div class=tag>'+names[m]+' · '+(step+1)+' / 4</div><h3>'+q+'</h3>'+opts.map(i=>'<button data-opt="'+i+'">'+parts[m][i][0]+'</button>').join('')+'<div id=feedback aria-live=polite></div>'
+ content.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+ let ok=+btn.dataset.opt===c;points+=+ok
+ content.querySelectorAll('button').forEach(b=>{b.disabled=true;if(+b.dataset.opt===c)b.className='correct';else if(btn===b)b.className='wrong'})
+ $('#feedback').innerHTML='<p><strong>'+(ok?'Correcto. ':'Revisa tu respuesta. ')+parts[m][c][0]+'.</strong> '+parts[m][c][1]+'</p><button class=dark onclick="step++;quiz()">'+(step===3?'Ver resultado':'Siguiente')+'</button>'
+ })
+}
+function openTab(i){
+ toggle(false);$('#heading').textContent=['Guía de aprendizaje','Actividad práctica','Evaluación','Acceso por QR'][i]
+ content.innerHTML='<div class=tag>'+names[m]+'</div>'
+ if(i===0)content.innerHTML+='<h3>Distingue el giro del avance</h3><p>Objetivo de la sesión de 15 minutos</p><p>Identifica el elemento que gira, el que avanza y el que sujeta la pieza. Explica cómo trabajan juntos.</p><ol><li>Activa la vista explosionada y gira el modelo. '+(m?'Ubica el cabezal, el husillo y la fresa en el orden de transmisión del giro.':'Sigue el giro desde el cabezal hasta la pieza pasando por el plato.')+'</li><li>Vuelve a la vista ensamblada y reproduce a 0,5×. Observa '+(m?'los filos dorados y el desplazamiento de la mesa.':'las garras del plato y el movimiento del carro.')+'</li><li>Pausa y selecciona '+(m?'la mordaza':'el contrapunto')+'. Explica qué función cumple.</li><li>Dibuja una flecha circular para el giro y una recta para el avance. Rotula tres piezas y entrega tu esquema.</li></ol><p>Comprueba que las dos flechas correspondan a movimientos distintos. La animación repite el recorrido sin simular pérdida de material.</p><button class=dark onclick="dlg.close();split(true)">Explorar componentes</button><button onclick="print()">Imprimir guía</button>'
+ if(i===1)content.innerHTML+='<h3>¿Cuánto avanza en un minuto?</h3><p>Observa el movimiento de '+(m?'la mesa':'la herramienta')+' a 0,5× y a 2×. El control cambia solo la reproducción. Para el cálculo usa estos datos ficticios.</p><p>'+(m?'Una fresa de 4 dientes gira a 500 rev/min. El avance por diente es 0,05 mm. Multiplica el avance por diente por el número de dientes y las revoluciones por minuto.':'El plato gira a 600 rev/min y el carro avanza 0,20 mm por revolución. Multiplica el avance por revolución por las revoluciones por minuto.')+'</p><label>Avance en mm/min<input id=answer inputmode=decimal placeholder="Tu resultado"></label><button class=yellow onclick="check()">Comprobar</button><p role=status id=msg></p><button onclick="dlg.close();toggle(true)">Observar movimiento</button>'
+ if(i===2){step=points=0;quiz()}
+ if(i===3){
+ const data=atob(["/oalu/wU+ZMQbrKZJLt10GDl26aGVa7BcE0lB/qqqq/gBrqnAM4sd5F4zDcL5bjoKVVUidTYBNQ5f2Iy8rQQnnmu/C/2HrK+kC6vbFeTLgo0Caed6DvFQLkUm3Joe31hM460Mp5ZWfyH0xsevea2Duxeqz9KNCnnj4gh3EAJFLhmbu984f4ARDCUQ/l8rqoQXriTFLqMT4+10TcLmm6IK8bJBZTYSW/rcshvgA==","/oalu/wU+ZMQbrKZJLt10GDl26aGVa7BcE0lB/qqqq/gBrqnAM4sd5F5yDcL5aKQKVVUudTYBNDjf2IyzEQQnnkI/C/2FTK+kC4TDFeTKW81CaeauCvFQKkUm3Jr/3VhM+B0Ap5YCvwH0xmuuea2q0xeqz3FPSnnjKB53EAxlfhmbLls4f4AZMCUQ/h8LqoQXoyTFLqNT4+t0T0Lmu6Ac8bJBdbYSW/pZMhvgA=="][m]);let path=''
+ for(let k=0;k<1369;k++)if(data.charCodeAt(k>>3)&(128>>(k%8)))path+='M'+(k%37+4)+' '+(Math.floor(k/37)+4)+'h1v1h-1z'
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="630" height="630" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="'+path+'"/></svg>'
+ content.innerHTML+='<p>Escanea para abrir esta máquina en el teléfono o descarga el código para imprimirlo.</p><div id=qr>'+svg+'<a download="'+ids[m]+'.svg" href="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'">Descargar QR</a></div><button onclick="print()">Imprimir</button>'
+ }
+ if(!dlg.open)dlg.showModal()
+}
+function check(){let ok=Number($('#answer').value.replace(',','.'))===(m?100:120);$('#msg').textContent=ok?'Correcto. '+(m?'0,05 × 4 × 500 = 100':'0,20 × 600 = 120')+' mm/min. ¿Qué ocurriría si duplicaras las revoluciones y mantuvieras los demás valores?':'Inténtalo otra vez. '+(m?'Primero calcula el avance de una vuelta completa con los cuatro dientes.':'En diez vueltas avanza 2 mm. ¿Cuántos grupos de diez vueltas hay en 600?')}
+function route(){choose(location.hash==='#fresadora'?1:0)}
+addEventListener('hashchange',route);route();requestAnimationFrame(loop)
+</script></html>
