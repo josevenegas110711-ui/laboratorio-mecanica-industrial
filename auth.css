@@ -1,0 +1,16 @@
+#account{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#e8eff8;font-size:13px}
+#accountRole{background:#263a51;padding:5px 9px;border-radius:6px;color:#ffce68;font-weight:bold}
+#account button{border:1px solid #50647c;padding:9px}
+.auth-wrap{width:min(1000px,93%);margin:64px auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.auth-card,.auth-side{padding:32px;border-radius:16px}
+.auth-card h1{font-size:30px;margin-bottom:8px}
+.auth-card label{display:block;font-weight:600;margin-top:15px}
+.auth-card input{display:block;margin:7px 0 0;font-weight:400}
+.auth-card button{width:100%;margin-top:12px}
+.auth-side{background:#102238;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.auth-side .tag{color:#ffbe37}.auth-side h2{font-size:34px;line-height:1.15;letter-spacing:-.8px}.auth-side p{color:#c9d6e6}
+.auth-features{margin-top:24px;display:grid;gap:12px}.auth-features>div{background:#21364d;padding:17px;border-radius:10px}.auth-features p{margin-bottom:0}
+#authMessage.error{color:#a02929;font-weight:600}#syncStatus{padding:8px 4%;background:#fff0ce;color:#634400;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#syncStatus button{padding:5px 9px}
+.admin-wrap{width:min(1120px,93%);margin:32px auto 64px}.admin-wrap .tag{margin-bottom:8px}.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.admin-stats section{padding:20px}.admin-stats strong{font-size:30px;color:#172d47}.admin-stats small{color:#506177;margin-top:6px}.admin-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.admin-tools input{margin:0;flex:1;min-width:160px}.admin-table{overflow:auto;background:white;border:1px solid #dbe2ea;border-radius:12px}.admin-table table{border-collapse:collapse;width:100%;min-width:650px}.admin-table th,.admin-table td{text-align:left;padding:15px;border-bottom:1px solid #e2e8ef}.admin-table th{background:#eaf0f6;font-size:13px}.admin-table td small{display:block;color:#506177;margin-top:4px}.admin-table progress{height:9px;margin:5px 0}.admin-table tbody tr:last-child td{border:0}.admin-wrap details{background:white;border:1px solid #dae2eb;border-radius:12px;padding:18px;margin-top:18px}.admin-wrap details summary{cursor:pointer;font-weight:bold}.admin-wrap a{display:inline-block;text-decoration:none}
+@media(max-width:700px){.auth-wrap{margin:26px auto;grid-template-columns:1fr}.auth-card,.auth-side{padding:23px}.auth-side h2{font-size:27px}.admin-stats{gap:7px}.admin-stats section{padding:11px}.admin-stats strong{font-size:24px}.admin-stats small{font-size:11px}}
+@media print{#syncStatus,#account,.admin-tools{display:none}}
