@@ -8,9 +8,30 @@
 [hidden]{display:none!important}nav{flex-wrap:wrap;gap:4px}nav button{padding:11px 10px}#yearly{width:min(1080px,93%);margin:32px auto 65px}#yearly a{text-decoration:none;display:inline-block}#yearly .panel{background:white;border:1px solid #dae2eb;border-radius:15px;margin-top:18px;padding:21px}#yearly .meter{background:#172d47;color:white;padding:22px;border-radius:14px;margin:18px 0}progress{width:100%;height:14px;accent-color:#ffbe37;margin-top:12px}.task{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:17px 0;border-top:1px solid #e2e8ef}.task>div{flex:1;min-width:175px;overflow-wrap:anywhere}.task:last-child{padding-bottom:0}.task small{display:block;margin-top:6px;color:#586b81}.task label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}.task input{width:18px;height:18px;accent-color:#13725a}.task .done{color:#147155;font-weight:bold}#yearly h2{margin-bottom:14px}#yearly select{max-width:100%;padding:10px}#yearly summary{cursor:pointer;font-weight:bold}#yearly code{overflow-wrap:anywhere;background:#edf2f7;padding:3px}#yearly .flex{justify-content:flex-start}#yearly .flex h1{margin-right:auto}#yearly .notice{color:#904700}#yearly .tag{margin-bottom:6px}#yearly .panel:has(summary){background:#eaf0f6}#yearly .task a.dark{color:white}#yearly .meter small{color:#cddcea}#yearly .meter b{font-size:19px}#yearly .meter .flex{justify-content:space-between}
 @media(max-width:1100px){.row{flex-wrap:wrap;padding:14px 0}nav{width:100%;justify-content:center}}@media(max-width:640px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:10px 3px}#yearly .panel{padding:15px}.task>div{min-width:100%}.task{gap:9px;justify-content:space-between}#yearly{margin-top:22px}#yearly .flex h1{width:100%}#yearly select{font-size:13px}}@media print{#yearly details,#yearly button,#yearly a,header,#yearly select{display:none}#yearly .meter,#yearly .meter small{color:black}.task{break-inside:avoid}}
 </style>
+<link rel="stylesheet" href="auth.css">
 <header><div class=row><svg style="width:45px;height:48px" viewBox="0 0 48 52"><path fill="#ffbe37" d="M24 1L46 14V38L24 51L2 38V14Z"/><path fill="#102238" d="M24 10L38 18V34L24 42L10 34V18Z"/><circle cx="24" cy="26" r="8" fill="#ffbe37"/></svg><div class=brand>Laboratorio Virtual de Mecánica Industrial<small>Educación Técnico-Profesional · Mención Máquinas y Herramientas</small></div>
-<nav aria-label="Secciones"><button onclick="location.hash=ids[m]" data-i=cube>Simuladores</button><button onclick="location.hash='plan'">Plan anual</button><button onclick="location.hash='guias'" data-i=book>Guías</button><button onclick="location.hash='evaluaciones'" data-i=test>Evaluaciones</button><button onclick="location.hash='avance'">Mi avance</button><button class=yellow onclick="openTab(3)" data-i=qr>Código QR</button></nav></div></header>
-<main><div class=flex><div><div class=tag>SIMULADOR 3D</div><h1 id=titleM></h1></div><div class=tabs><button onclick="choose(0)">Torno paralelo</button><button onclick="choose(1)">Fresadora vertical</button></div></div>
+<div id="account" hidden><span id="accountName"></span><span id="accountRole"></span><button id="signOut">Cerrar sesión</button></div>
+<nav aria-label="Secciones" hidden><button onclick="location.hash=ids[m]" data-i=cube>Simuladores</button><button onclick="location.hash='plan'">Plan anual</button><button onclick="location.hash='guias'" data-i=book>Guías</button><button onclick="location.hash='evaluaciones'" data-i=test>Evaluaciones</button><button onclick="location.hash='avance'">Mi avance</button><button class=yellow onclick="openTab(3)" data-i=qr>Código QR</button><button id="adminNav" onclick="location.hash='admin'" hidden>Administración</button></nav></div></header>
+<div id="syncStatus" role="status" hidden></div>
+<div id="authScreen" class="auth-wrap">
+  <section class="auth-card">
+    <div class="tag">LABORATORIO VIRTUAL</div>
+    <h1 id="authTitle">Acceso a la plataforma</h1>
+    <p id="authIntro">Ingresa con tu cuenta para continuar al laboratorio.</p>
+    <form id="authForm">
+      <label id="nameField" hidden>Nombre y apellido<input id="fullName" autocomplete="name" maxlength="100"></label>
+      <label>Correo electrónico<input id="email" type="email" autocomplete="email" required></label>
+      <label>Contraseña<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="yellow" id="authSubmit" type="submit">Iniciar sesión</button>
+    </form>
+    <p id="authMessage" role="status" aria-live="polite"></p>
+    <button id="switchAuth" type="button" hidden>Crear cuenta de estudiante</button>
+    <button id="resetPassword" type="button">Recuperar contraseña</button>
+  </section>
+  <div class="auth-side"><div class="tag">MÁQUINAS Y HERRAMIENTAS</div><h2>Aprende, practica y registra tu avance.</h2><p>Explora los modelos del torno paralelo y la fresadora vertical, resuelve las guías y completa las evaluaciones.</p><div class="auth-features"><div><b>Estudiantes</b><p>Guías, simuladores y avance individual.</p></div><div><b>Administradores</b><p>Seguimiento de estudiantes y resultados.</p></div></div></div>
+</div>
+<div id="adminPanel" class="admin-wrap" hidden></div>
+<main hidden><div class=flex><div><div class=tag>SIMULADOR 3D</div><h1 id=titleM></h1></div><div class=tabs><button onclick="choose(0)">Torno paralelo</button><button onclick="choose(1)">Fresadora vertical</button></div></div>
 <div class=grid><section><div class=stage><canvas aria-label="Modelo tridimensional. Usa las flechas para girar." tabindex=0></canvas><div class=top><button id=normal onclick="split(false)" data-i=cube>Ensamblada</button><button id=exp onclick="split(true)" data-i=layers>Explosionada</button></div>
 <div class=zoom><button aria-label="Acercar" onclick="scaleBy(1.18)" data-i=plus></button><button aria-label="Alejar" onclick="scaleBy(.85)" data-i=minus></button><button aria-label="Restablecer vista" onclick="reset()" data-i=reset></button></div><div class=bottom data-i=rotate>Arrastra para girar</div></div>
 <div class=bar><button class=yellow id=play onclick="toggle()"></button><label>Velocidad <select id=speed><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div></section>
@@ -155,7 +176,7 @@ function selectPart(i){
  $('.info').innerHTML=i<0?'<strong>Movimiento principal</strong><p>'+(m?'La fresa gira mientras la mesa desplaza la pieza.':'El plato hace girar la pieza mientras el carro desplaza la herramienta.')+'</p>':'<strong>'+parts[m][i][0]+'</strong><p>'+parts[m][i][1]+'</p>'
 }
 function result(){
- let s;try{s=localStorage.getItem('mec-'+m)}catch{}
+ let s=stored('mec-'+m)
  $('#score').textContent=s?'Último resultado · '+s+'/4':'4 preguntas por máquina'
 }
 function choose(i){
@@ -198,7 +219,7 @@ function openTab(i){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="630" height="630" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="'+path+'"/></svg>'
  content.innerHTML+='<p>Escanea para abrir esta máquina en el teléfono o descarga el código para imprimirlo.</p><div id=qr>'+svg+'<a download="'+ids[m]+'.svg" href="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'">Descargar QR</a></div><button onclick="print()">Imprimir</button>'
  }
- if(view&&i===0)content.insertAdjacentHTML('beforeend','<button onclick="recordTask(items.findIndex(a=>a.machine===m&&a.action===0),true);dlg.close()">Marcar como realizada</button>');if(!dlg.open)dlg.showModal()
+ if(view&&i===0&&window.labAuth?.role==='student')content.insertAdjacentHTML('beforeend','<button onclick="recordTask(items.findIndex(a=>a.machine===m&&a.action===0),true);dlg.close()">Marcar como realizada</button>');if(!dlg.open)dlg.showModal()
 }
 function check(){let ok=Number($('#answer').value.replace(',','.'))===(m?100:120);if(ok)recordTask(items.findIndex(a=>a.machine===m&&a.action===1),true);$('#msg').textContent=ok?'Correcto. '+(m?'0,05 × 4 × 500 = 100':'0,20 × 600 = 120')+' mm/min. ¿Qué ocurriría si duplicaras las revoluciones y mantuvieras los demás valores?':'Inténtalo otra vez. '+(m?'Primero calcula el avance de una vuelta completa con los cuatro dientes.':'En diez vueltas avanza 2 mm. ¿Cuántos grupos de diez vueltas hay en 600?')}
 const viewNames=['simuladores','plan','guias','evaluaciones','avance'],yearly=$('#yearly')
@@ -209,10 +230,9 @@ const items=[
  [7,'G','Compara las dos máquinas',0,4],[8,'G','Movimientos de la fresadora',1,0],[9,'G','Calcula el avance de la mesa',1,1],[10,'E','Componentes de la fresadora',1,2],
  [11,'G','Dos formas de calcular el avance',1,5],[12,'E','Desafío final de mecanizado',1,6]
 ].map(([month,type,title,machine,action])=>({month,type,title,machine,action,key:'lab-'+machine+'-'+action}))
-let view=0,period=0,pending=false,catalogStatus='Buscando materiales del curso…',storageOK=true
-const mem=new Map()
-function stored(key){try{return localStorage.getItem(key)}catch{storageOK=false;return mem.get(key)}}
-function saveTask(key,value){mem.set(key,value);try{localStorage.setItem(key,value)}catch{storageOK=false}}
+let view=0,period=0,pending=false,catalogStatus='Buscando materiales del curso…'
+function stored(key){return window.labAuth?.stored(key)??null}
+function saveTask(key,value){window.labAuth?.save(key,value)}
 function completed(a){return a.action===2?stored('mec-'+a.machine)!=null:stored(a.key)==='1'}
 function safeLabel(s){let span=document.createElement('span');span.textContent=s;return span.innerHTML}
 async function loadFiles(){
@@ -227,20 +247,26 @@ async function loadFiles(){
  }
  catalogStatus=''
  }catch{catalogStatus='Solo se muestran actividades integradas. Conéctate y recarga para consultar los archivos del curso.'}
- if(view)renderTasks()
+ if(view)renderTasks();else if(window.labAuth?.ready&&window.labAuth.role==='admin'&&location.hash==='#admin')window.labAuth.renderAdmin()
 }
 function route(){
+ if(!window.labAuth?.ready){$('main').hidden=true;yearly.hidden=true;$('#adminPanel').hidden=true;return}
+ const adminView=location.hash==='#admin'&&window.labAuth.role==='admin';
+ $('#adminPanel').hidden=!adminView;
+ if(adminView){if(dlg.open)dlg.close();toggle(false);view=0;$('main').hidden=true;yearly.hidden=true;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='adminNav'));window.labAuth.renderAdmin();return}
+ if(location.hash==='#admin'){history.replaceState(null,'','#torno')}
  if(m===undefined)m=0;
  let hash=location.hash.slice(1);view=Math.max(0,viewNames.indexOf(hash));if(dlg.open)dlg.close();toggle(false)
  $('main').hidden=!!view;yearly.hidden=!view
- document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',view===i);if(i===5)b.hidden=!!view})
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',view===i);if(i===5)b.hidden=!!view;if(b.id==='adminNav')b.hidden=window.labAuth.role!=='admin'})
  if(!view){choose(hash==='fresadora'?1:0);return}
  period=0;pending=false
  yearly.innerHTML='<div class=tag>MÁQUINAS Y HERRAMIENTAS · MARZO A DICIEMBRE</div><div class=flex><h1>'+['','Plan anual','Guías de trabajo','Evaluaciones','Mi avance'][view]+'</h1><select aria-label="Filtrar por período" id=period><option value=0>Todo el año</option><option value=1>Primer semestre</option><option value=2>Segundo semestre</option>'+monthNames.map((name,i)=>name?'<option value='+i+'>'+name+'</option>':'').join('')+'</select><select aria-label="Filtrar por estado" id=statusFilter><option value=0>Todos los estados</option><option value=1>Solo pendientes</option></select></div><p>'+['','Sigue la secuencia sugerida o elige el mes que esté trabajando tu curso.','Abre cada guía y marca Realizada al terminar el trabajo.','Los cuestionarios guardan el último puntaje. Marca las evaluaciones en archivo después de entregarlas.','Revisa tus actividades y resultados. Puedes imprimir este registro para compartirlo con tu docente.'][view]+'</p><div id=tasks></div><details class=panel><summary>Docentes · Añadir guías y evaluaciones</summary><p>1. Nombra el archivo con G para guía o E para evaluación, el mes con dos cifras y el título. Ejemplos para mayo y octubre.</p><p><code>G-05-Medicion-de-ejes.pdf</code></p><p><code>E-10-Fresado.docx</code></p><p>2. Abre GitHub con una cuenta que pueda editar el repositorio. Sube los archivos a la raíz de main y confirma con Commit changes.</p><a class=dark href="https://github.com/josevenegas110711-ui/laboratorio-mecanica-industrial/upload/main" target=_blank rel=noopener>Subir archivos en GitHub ↗</a><p>3. Espera a que GitHub Pages termine de publicar y recarga esta página. Se aceptan PDF, Word, Excel, PowerPoint, ODT, ODS, ODP, TXT, PNG y JPG. Usa un nombre distinto para cada actividad.</p><p>Todo archivo subido es público de inmediato en el repositorio. Sube las pruebas cuando corresponda aplicarlas. Evita incluir datos personales, notas o solucionarios.</p></details>'
+ if(window.labAuth.role!=='admin')yearly.querySelector('details').remove();
  $('#period').onchange=a=>{period=+a.target.value;renderTasks()};$('#statusFilter').onchange=a=>{pending=!!+a.target.value;renderTasks()};renderTasks();window.scrollTo(0,0)
 }
 function renderTasks(){
- if(!view)return
+ if(!view||!window.labAuth?.ready)return
  let months=monthNames.map((_,i)=>i).filter(i=>i>=3&&(!period||(period===1?i<=7:period===2?i>=8:i===period)))
  let list=items.filter(a=>months.includes(a.month)&&(view!==2||a.type==='G')&&(view!==3||a.type==='E')).sort((a,b)=>a.month-b.month||a.title.localeCompare(b.title,'es'))
  let n=list.filter(completed).length,next=list.find(a=>!completed(a))
@@ -248,7 +274,7 @@ function renderTasks(){
  if(catalogStatus)html+='<p class=notice>'+catalogStatus+'</p>'
  if(next)html+='<p><strong>Siguiente actividad</strong> · '+monthNames[next.month]+' · '+safeLabel(next.title)+'</p>'
  if(view===4)html+='<button onclick="print()">Imprimir mi avance</button>'
- html+='<p style="font-size:13px">'+(storageOK?'El avance se guarda solo en este navegador. Si compartes equipo, usa un perfil de navegador propio.':'El navegador bloqueó el almacenamiento. Los cambios se perderán al recargar.')+'</p>'
+ html+='<p style="font-size:13px">'+(window.labAuth.role==='admin'?'Vista docente: las actividades de prueba no modifican registros estudiantiles.':'El avance de práctica se sincroniza con tu cuenta; no corresponde a una calificación oficial.')+'</p>'
  let count=0
  for(let month of months){let group=list.filter(a=>a.month===month&&(!pending||!completed(a)))
  if(!group.length)continue
@@ -256,13 +282,13 @@ function renderTasks(){
  for(let a of group){let i=items.indexOf(a),done=completed(a),quizItem=a.action===2
  let status=quizItem&&done?'Último resultado · '+stored('mec-'+a.machine)+'/4':done?'Realizada':'Pendiente'
  html+='<div class=task><div><strong>'+safeLabel(a.title)+'</strong><small>'+(a.type==='G'?'Guía':'Evaluación')+' · '+(a.ext|| (quizItem?'4 preguntas':a.action===6?'Respuesta numérica':'Actividad interactiva'))+' · <span class="'+(done?'done':'')+'">'+safeLabel(status)+'</span></small></div>'
- if(!quizItem&&a.action!==6)html+='<label><input aria-label="Marcar actividad '+(i+1)+' como realizada" type=checkbox onchange="recordTask('+i+',this.checked)" '+(done?'checked':'')+'>Realizada</label>'
+ if(!quizItem&&a.action!==6&&window.labAuth.role==='student')html+='<label><input aria-label="Marcar actividad '+(i+1)+' como realizada" type=checkbox onchange="recordTask('+i+',this.checked)" '+(done?'checked':'')+'>Realizada</label>'
  html+=(a.file?'<a class=dark target=_blank rel=noopener href="./'+a.file+'">Abrir '+a.ext+' ↗</a>':'<button class=dark onclick="launchTask('+i+')">'+(a.type==='E'?(done?'Reintentar':'Responder'):'Abrir guía')+'</button>')+'</div>'
  }html+='</section>'}
  if(!count)html+='<p class=panel>'+(list.length?'No quedan actividades pendientes en esta selección.':'No hay materiales publicados para esta selección. Prueba con otro período.')+'</p>'
  $('#tasks').innerHTML=html
 }
-function recordTask(i,done){saveTask(items[i].key,done?'1':'0');renderTasks()}
+function recordTask(i,done){if(items[i])saveTask(items[i].key,done?'1':'0');renderTasks()}
 function launchTask(i){
  const a=items[i];choose(a.machine)
  if(a.action<=2){openTab(a.action);return}
@@ -275,4 +301,7 @@ function launchTask(i){
 dlg.addEventListener('close',()=>{if(view)renderTasks()})
 function seeMachine(mode){dlg.close();if(view){location.hash=ids[m];window.addEventListener('hashchange',()=>mode?toggle(true):split(true),{once:true})}else if(mode)toggle(true);else split(true)}
 addEventListener('hashchange',route);route();requestAnimationFrame(loop);loadFiles()
-</script></html>
+</script>
+<script src="auth-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script src="auth.js"></script></html>
